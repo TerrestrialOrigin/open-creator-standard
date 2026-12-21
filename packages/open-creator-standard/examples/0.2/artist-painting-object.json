@@ -1,0 +1,102 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "physicalObject",
+  "id": "3e078c65-b67a-464b-a263-48a0155f632b",
+  "createdAt": "2026-03-28T18:35:00-04:00",
+  "updatedAt": "2026-11-18T16:05:00Z",
+  "originRegistryId": "7aade05c-5e98-4689-a567-973c7ed791b9",
+  "visibility": "public",
+  "workRef": {
+    "id": "d5449673-3c59-4008-8d5d-ed26a79e6879"
+  },
+  "originality": "original",
+  "edition": {
+    "type": "unique"
+  },
+  "medium": "Oil on linen",
+  "materials": [
+    "oil paint",
+    "linen"
+  ],
+  "support": "Linen on stretcher bars",
+  "techniques": [
+    "alla prima"
+  ],
+  "dimensions": {
+    "display": "16 × 20 in; framed 19 × 23 × 1.75 in",
+    "sets": [
+      {
+        "extent": "overall",
+        "unit": "in",
+        "height": 16,
+        "width": 20,
+        "depth": 0.75
+      },
+      {
+        "extent": "framed",
+        "unit": "in",
+        "height": 19,
+        "width": 23,
+        "depth": 1.75,
+        "weight": {
+          "value": 6.5,
+          "unit": "lb"
+        }
+      }
+    ]
+  },
+  "framing": {
+    "framed": true,
+    "description": "Natural oak floater frame",
+    "readyToHang": true
+  },
+  "inscriptions": [
+    {
+      "type": "signature",
+      "position": "lower right",
+      "text": "J. Sloane '26"
+    },
+    {
+      "type": "title",
+      "position": "verso, top stretcher bar",
+      "text": "Low Tide at Gannet Point\n2026",
+      "description": "Handwritten in pencil."
+    }
+  ],
+  "condition": {
+    "grade": "excellent",
+    "notes": "No losses or cracking. Varnished with a removable satin varnish in November 2026.",
+    "assessedOn": "2026-11-18",
+    "assessedBy": "Jessamy Sloane"
+  },
+  "physicalState": "intact",
+  "provenance": "Studio of the artist, 2026.",
+  "exhibitionHistory": "Harbourside Open Studios, November 2026.",
+  "location": {
+    "name": "Studio",
+    "subLocation": "Rack B, slot 4"
+  },
+  "identifiers": [
+    {
+      "type": "inventoryNumber",
+      "value": "STUDIO-0042",
+      "assigner": {
+        "name": "Jessamy Sloane",
+        "creatorRef": {
+          "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab"
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "id": "0d3384aa-e3d8-4e76-8069-78a4f6baa169",
+      "uri": "assets/2026-0042/framed.jpg",
+      "role": "framed",
+      "mediaType": "image/jpeg",
+      "sha256": "52d09d20867a96582a08a6ad6d2e4925a10fa429a55545939fcd528facf848bf",
+      "altText": "The painting in its natural oak floater frame, hanging on a white wall.",
+      "visibility": "public"
+    }
+  ]
+}

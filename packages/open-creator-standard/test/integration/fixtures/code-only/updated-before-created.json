@@ -1,0 +1,28 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "creator",
+  "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab",
+  "createdAt": "2026-11-30T09:12:44Z",
+  "updatedAt": "2026-10-02T14:05:00Z",
+  "originRegistryId": "7aade05c-5e98-4689-a567-973c7ed791b9",
+  "visibility": "public",
+  "name": "Jessamy Sloane",
+  "sortName": "Sloane, Jessamy",
+  "kind": "person",
+  "birthDate": "1984",
+  "nationality": "American",
+  "basedIn": "Midcoast Maine, United States",
+  "biography": "Jessamy Sloane paints tidal flats, salt marshes and working harbours in oil, mostly on linen and mostly outdoors.\n\nShe shows at regional art fairs and from her studio, and keeps her own catalogue of every finished painting.",
+  "websiteUrl": "https://jessamysloane.example",
+  "links": [
+    {
+      "url": "https://jessamysloane.example/journal",
+      "label": "Studio journal"
+    },
+    {
+      "url": "https://social.example/@jessamysloane",
+      "label": "Social profile"
+    }
+  ],
+  "privateNotes": "Prefers to be contacted about commissions through the studio form only."
+}

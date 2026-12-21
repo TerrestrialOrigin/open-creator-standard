@@ -1,0 +1,87 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "listing",
+  "id": "a2956e51-2dd3-49ca-af8f-417d3c6ef338",
+  "createdAt": "2026-11-15T13:40:00Z",
+  "updatedAt": "2026-11-16T09:05:00Z",
+  "visibility": "public",
+  "objectRef": {
+    "id": "1ce1ad0d-e88f-4102-a6ff-35b30e131d1a"
+  },
+  "status": "available",
+  "seller": {
+    "name": "Larkspur Lane Gallery",
+    "creatorRef": {
+      "id": "17a4637d-eff9-4997-8961-e7fe66580768"
+    }
+  },
+  "sellerRole": "consignee",
+  "price": {
+    "amount": "1250.00",
+    "currency": "USD"
+  },
+  "priceDisplay": "onRequest",
+  "priceIncludesTax": false,
+  "identifiers": [
+    {
+      "type": "sku",
+      "value": "LLG-0117-ORCH",
+      "assigner": {
+        "name": "Larkspur Lane Gallery",
+        "creatorRef": {
+          "id": "17a4637d-eff9-4997-8961-e7fe66580768"
+        }
+      }
+    }
+  ],
+  "purchaseLinks": [
+    {
+      "platform": "Larkspur Lane web shop",
+      "url": "https://shop.larkspurlane.example/works/orchard-in-november",
+      "label": "Enquire about this work"
+    }
+  ],
+  "shipping": {
+    "package": {
+      "unit": "in",
+      "height": 18,
+      "width": 22,
+      "depth": 4,
+      "weight": {
+        "value": 7,
+        "unit": "lb"
+      }
+    },
+    "packaging": "box"
+  },
+  "privateNotes": "Consigned by the artist on 15 November 2026; agreement filed under CNR-0193.",
+  "extensions": {
+    "org.example.gallery": {
+      "commissionPercent": 40,
+      "consignorId": "CNR-0193",
+      "consignmentStart": "2026-11-15",
+      "consignmentEnd": "2027-05-15",
+      "history": {
+        "level1": {
+          "level2": {
+            "level3": {
+              "level4": {
+                "level5": {
+                  "level6": {
+                    "level7": {
+                      "level8": {
+                        "level9": {
+                          "level10": "deepest value"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

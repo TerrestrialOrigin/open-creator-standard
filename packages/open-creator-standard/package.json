@@ -1,0 +1,41 @@
+{
+  "name": "@terrestrialorigin/open-creator-standard",
+  "version": "0.2.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Open Creator Standard v0.2: record types, reference validator, public projection and JSON Schema for describing creative works",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema/0.2/*.json": "./schema/0.2/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "examples",
+    "SPEC.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.build.json && tsc -p tsconfig.json --noEmit",
+    "generate:schema": "tsx scripts/generate-json-schema.ts",
+    "check:schema": "tsx scripts/check-json-schema.ts",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
+  }
+}

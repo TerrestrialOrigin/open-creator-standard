@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-creator-standard:0.2:physicalObject",
+  "title": "Open Creator Standard 0.2: Physical object",
+  "description": "One physical object embodying a creative work: an original, or one copy of an edition.",
+  "type": "object",
+  "properties": {
+    "specVersion": {
+      "type": "string",
+      "pattern": "^0\\.2\\.(?:0|[1-9][0-9]{0,5})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "maxLength": 64,
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "maxLength": 64,
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "originRegistryId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "private",
+        "public"
+      ]
+    },
+    "privateNotes": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 20000
+    },
+    "extensions": {
+      "$ref": "#/$defs/Extensions"
+    },
+    "recordType": {
+      "type": "string",
+      "const": "physicalObject"
+    },
+    "workRef": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "originality": {
+      "type": "string",
+      "enum": [
+        "original",
+        "reproduction"
+      ]
+    },
+    "edition": {
+      "$ref": "#/$defs/Edition"
+    },
+    "medium": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 1000
+    },
+    "materials": {
+      "minItems": 1,
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "support": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 200
+    },
+    "techniques": {
+      "minItems": 1,
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "$ref": "#/$defs/Dimensions"
+    },
+    "framing": {
+      "$ref": "#/$defs/Framing"
+    },
+    "inscriptions": {
+      "minItems": 1,
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Inscription"
+      }
+    },
+    "condition": {
+      "$ref": "#/$defs/Condition"
+    },
+    "physicalState": {
+      "type": "string",
+      "enum": [
+        "intact",
+        "damaged",
+        "underRestoration",
+        "lost",
+        "stolen",
+        "destroyed"
+      ]
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 20000
+    },
+    "exhibitionHistory": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 20000
+    },
+    "literature": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 20000
+    },
+    "location": {
+      "$ref": "#/$defs/Location"
+    },
+    "identifiers": {
+      "minItems": 1,
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Identifier"
+      }
+    },
+    "images": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Image"
+      }
+    }
+  },
+  "required": [
+    "specVersion",
+    "id",
+    "createdAt",
+    "updatedAt",
+    "recordType",
+    "workRef"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Revision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "previousId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id",
+        "number"
+      ],
+      "additionalProperties": false,
+      "description": "The revision of the record this document represents."
+    },
+    "Extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}(?:\\.[a-z][a-z0-9-]{0,62}){1,7}$"
+      },
+      "additionalProperties": {},
+      "description": "Namespaced additional data outside the standard.",
+      "maxProperties": 20
+    },
+    "RecordReference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "registryId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^https:\\/\\/[^\\s\\/?#@]+(?:[\\/?#]\\S*)?$"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "A reference to a record, possibly in another registry."
+    },
+    "Edition": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "unique",
+            "limited",
+            "open"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "proofCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "copyType": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "artistProof",
+            "printersProof",
+            "trialProof",
+            "horsCommerce",
+            "bonATirer",
+            "other"
+          ]
+        },
+        "copyNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Edition type and numbering of this copy."
+    },
+    "Dimensions": {
+      "type": "object",
+      "properties": {
+        "display": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 1000
+        },
+        "sets": {
+          "minItems": 1,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MeasurementSet"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Dimensions of an object.",
+      "minProperties": 1
+    },
+    "MeasurementSet": {
+      "type": "object",
+      "properties": {
+        "extent": {
+          "type": "string",
+          "enum": [
+            "overall",
+            "framed",
+            "image",
+            "sheet",
+            "platemark",
+            "mount"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in",
+            "ft"
+          ]
+        },
+        "qualifier": {
+          "type": "string",
+          "enum": [
+            "approximate",
+            "sight",
+            "maximum",
+            "variable"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "extent",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "Measurements of one extent of an object.",
+      "anyOf": [
+        {
+          "required": [
+            "height"
+          ],
+          "properties": {
+            "height": true
+          }
+        },
+        {
+          "required": [
+            "width"
+          ],
+          "properties": {
+            "width": true
+          }
+        },
+        {
+          "required": [
+            "depth"
+          ],
+          "properties": {
+            "depth": true
+          }
+        },
+        {
+          "required": [
+            "diameter"
+          ],
+          "properties": {
+            "diameter": true
+          }
+        },
+        {
+          "required": [
+            "weight"
+          ],
+          "properties": {
+            "weight": true
+          }
+        }
+      ]
+    },
+    "Weight": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "g",
+            "kg",
+            "oz",
+            "lb"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "A weight with its unit."
+    },
+    "Framing": {
+      "type": "object",
+      "properties": {
+        "framed": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 1000
+        },
+        "readyToHang": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "framed"
+      ],
+      "additionalProperties": false,
+      "description": "Whether and how the object is framed."
+    },
+    "Inscription": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "signature",
+            "date",
+            "title",
+            "dedication",
+            "monogram",
+            "stamp",
+            "label",
+            "mark",
+            "editionNumber",
+            "other"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 1000
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "A signature, date, label or other mark on the object."
+    },
+    "Condition": {
+      "type": "object",
+      "properties": {
+        "grade": {
+          "type": "string",
+          "enum": [
+            "excellent",
+            "veryGood",
+            "good",
+            "fair",
+            "poor"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 20000
+        },
+        "assessedOn": {
+          "$ref": "#/$defs/EdtfDate"
+        },
+        "assessedBy": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false,
+      "description": "The physical condition of the object.",
+      "minProperties": 1
+    },
+    "EdtfDate": {
+      "type": "string",
+      "maxLength": 25,
+      "pattern": "^(?:(?:[0-9]{2}(?:[0-9]X|XX)|[0-9]{4}(?:-(?:(?:0[1-9]|1[0-2])(?:-(?:(?:0[1-9]|[12][0-9]|3[01])|XX))?|XX(?:-XX)?))?)[?~%]?(?:\\/(?:(?:[0-9]{2}(?:[0-9]X|XX)|[0-9]{4}(?:-(?:(?:0[1-9]|1[0-2])(?:-(?:(?:0[1-9]|[12][0-9]|3[01])|XX))?|XX(?:-XX)?))?)[?~%]?|\\.\\.)?)?|(?:\\.\\.)?\\/(?:[0-9]{2}(?:[0-9]X|XX)|[0-9]{4}(?:-(?:(?:0[1-9]|1[0-2])(?:-(?:(?:0[1-9]|[12][0-9]|3[01])|XX))?|XX(?:-XX)?))?)[?~%]?)$",
+      "description": "A date in the Extended Date/Time Format subset of the standard."
+    },
+    "Location": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "subLocation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false,
+      "description": "Where the object is kept. Never public.",
+      "minProperties": 1
+    },
+    "Identifier": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "catalogueNumber",
+            "inventoryNumber",
+            "sku",
+            "gtin",
+            "catalogueRaisonne",
+            "accessionNumber",
+            "uri",
+            "other"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*\\S)?$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "assigner": {
+          "$ref": "#/$defs/Party"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "An identifier with its type and, optionally, who assigned it."
+    },
+    "Party": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "creatorRef": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A person or organization: a name, a reference to a creator record, or both.",
+      "minProperties": 1
+    },
+    "Image": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "uri": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^(?:https:\\/\\/[^\\s\\/?#@]+(?:[\\/?#]\\S*)?|[A-Za-z0-9_][A-Za-z0-9._-]*(?:\\/[A-Za-z0-9_][A-Za-z0-9._-]*)*)$"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "front",
+            "back",
+            "detail",
+            "signature",
+            "inscription",
+            "framed",
+            "sideView",
+            "installation",
+            "inSitu",
+            "progress",
+            "study",
+            "hangingHardware",
+            "other"
+          ]
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "mediaType": {
+          "type": "string",
+          "pattern": "^image\\/[a-z0-9][a-z0-9.+-]{0,62}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "widthPx": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "heightPx": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "capturedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 1000
+        },
+        "altText": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 1000
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "private",
+            "public"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "uri"
+      ],
+      "additionalProperties": false,
+      "description": "An image file and what it shows."
+    }
+  }
+}

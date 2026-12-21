@@ -1,0 +1,101 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "creativeWork",
+  "id": "d5449673-3c59-4008-8d5d-ed26a79e6879",
+  "createdAt": "2026-03-28T18:30:00-04:00",
+  "updatedAt": "2026-11-18T16:02:11Z",
+  "originRegistryId": "7aade05c-5e98-4689-a567-973c7ed791b9",
+  "revision": {
+    "id": "d3865f52-64f1-4e6d-b891-58b4eaf94414",
+    "number": 2,
+    "previousId": "a4db8bd2-cc44-430a-9a4a-2b6df89ed1b8"
+  },
+  "visibility": "public",
+  "title": "Low Tide at Gannet Point",
+  "creators": [
+    {
+      "name": "Jessamy Sloane",
+      "creatorRef": {
+        "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab"
+      },
+      "role": "artist",
+      "attribution": "by"
+    }
+  ],
+  "workType": "painting",
+  "creation": {
+    "date": "2026-03",
+    "display": "March 2026",
+    "place": "Gannet Point, painted on site",
+    "status": "completed"
+  },
+  "description": "An outgoing tide leaves silver channels across the mud flats below Gannet Point. Painted in two sessions on site and finished in the studio.\n\nThe palette is limited to four colours plus white.",
+  "subjects": [
+    "Seascape",
+    "Tidal flats"
+  ],
+  "styles": [
+    "Plein air",
+    "Contemporary realism"
+  ],
+  "keywords": [
+    "low tide",
+    "coast",
+    "mud flats",
+    "morning light"
+  ],
+  "colors": [
+    "silver",
+    "ochre",
+    "slate blue"
+  ],
+  "series": {
+    "name": "Tidelines",
+    "position": "4"
+  },
+  "identifiers": [
+    {
+      "type": "catalogueNumber",
+      "value": "JS-2026-042",
+      "assigner": {
+        "name": "Jessamy Sloane",
+        "creatorRef": {
+          "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab"
+        }
+      }
+    }
+  ],
+  "rights": {
+    "copyrightNotice": "© 2026 Jessamy Sloane",
+    "copyrightHolder": "Jessamy Sloane",
+    "license": {
+      "uri": "http://rightsstatements.org/vocab/InC/1.0/",
+      "label": "In Copyright"
+    }
+  },
+  "images": [
+    {
+      "id": "4ee119a8-0d42-4ec7-8c7f-360322326ca4",
+      "uri": "assets/2026-0042/front.jpg",
+      "role": "front",
+      "isPrimary": true,
+      "mediaType": "image/jpeg",
+      "sha256": "f4f4d307f632de7d2c8eb483dee430113909279f23f9d314d5187a5570ee9ef6",
+      "widthPx": 4000,
+      "heightPx": 3200,
+      "capturedAt": "2026-11-18T15:40:00Z",
+      "altText": "Oil painting of a wide mud flat at low tide with silver water channels under a pale sky.",
+      "credit": "Photo: Jessamy Sloane",
+      "visibility": "public"
+    },
+    {
+      "id": "87552f75-ae5f-4c98-a76c-c6fbf556c14b",
+      "uri": "assets/2026-0042/back.jpg",
+      "role": "back",
+      "mediaType": "image/jpeg",
+      "sha256": "2bd734c0124196128fced26c43c448cc8f95012ecb6963674fdd4e4bf3902256",
+      "caption": "Verso with the stretcher bar inscription.",
+      "isPrimary": true
+    }
+  ]
+}

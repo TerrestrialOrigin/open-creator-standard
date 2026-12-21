@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-creator-standard:0.2:listing",
+  "title": "Open Creator Standard 0.2: Listing",
+  "description": "One seller's offer of one object: availability, asking price, purchase links and the seller's SKUs.",
+  "type": "object",
+  "properties": {
+    "specVersion": {
+      "type": "string",
+      "pattern": "^0\\.2\\.(?:0|[1-9][0-9]{0,5})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "maxLength": 64,
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "maxLength": 64,
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "originRegistryId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "private",
+        "public"
+      ]
+    },
+    "privateNotes": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u2028\\u2029]*$",
+      "maxLength": 20000
+    },
+    "extensions": {
+      "$ref": "#/$defs/Extensions"
+    },
+    "recordType": {
+      "type": "string",
+      "const": "listing"
+    },
+    "objectRef": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "reserved",
+        "sold",
+        "notForSale",
+        "withdrawn"
+      ]
+    },
+    "seller": {
+      "$ref": "#/$defs/Party"
+    },
+    "sellerRole": {
+      "type": "string",
+      "enum": [
+        "creator",
+        "owner",
+        "consignee",
+        "agent"
+      ]
+    },
+    "price": {
+      "$ref": "#/$defs/Money"
+    },
+    "priceDisplay": {
+      "type": "string",
+      "enum": [
+        "shown",
+        "onRequest",
+        "hidden"
+      ]
+    },
+    "priceIncludesTax": {
+      "type": "boolean"
+    },
+    "identifiers": {
+      "minItems": 1,
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Identifier"
+      }
+    },
+    "purchaseLinks": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PurchaseLink"
+      }
+    },
+    "shipping": {
+      "$ref": "#/$defs/Shipping"
+    }
+  },
+  "required": [
+    "specVersion",
+    "id",
+    "createdAt",
+    "updatedAt",
+    "recordType",
+    "objectRef",
+    "status"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Revision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "previousId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id",
+        "number"
+      ],
+      "additionalProperties": false,
+      "description": "The revision of the record this document represents."
+    },
+    "Extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}(?:\\.[a-z][a-z0-9-]{0,62}){1,7}$"
+      },
+      "additionalProperties": {},
+      "description": "Namespaced additional data outside the standard.",
+      "maxProperties": 20
+    },
+    "RecordReference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "registryId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^https:\\/\\/[^\\s\\/?#@]+(?:[\\/?#]\\S*)?$"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "A reference to a record, possibly in another registry."
+    },
+    "Party": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "creatorRef": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A person or organization: a name, a reference to a creator record, or both.",
+      "minProperties": 1
+    },
+    "Money": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,4})?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "description": "An amount of money as a decimal string with a currency code."
+    },
+    "Identifier": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "catalogueNumber",
+            "inventoryNumber",
+            "sku",
+            "gtin",
+            "catalogueRaisonne",
+            "accessionNumber",
+            "uri",
+            "other"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*\\S)?$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        },
+        "assigner": {
+          "$ref": "#/$defs/Party"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "An identifier with its type and, optionally, who assigned it."
+    },
+    "PurchaseLink": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 100
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^https:\\/\\/[^\\s\\/?#@]+(?:[\\/?#]\\S*)?$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F\\u2028\\u2029]*$",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "platform",
+        "url"
+      ],
+      "additionalProperties": false,
+      "description": "Where the object can be bought, e.g. an Etsy or eBay listing."
+    },
+    "Shipping": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "$ref": "#/$defs/PackageDimensions"
+        },
+        "packaging": {
+          "type": "string",
+          "enum": [
+            "tube",
+            "box",
+            "crate",
+            "envelope",
+            "other"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "How the object is packed for shipping.",
+      "minProperties": 1
+    },
+    "PackageDimensions": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in",
+            "ft"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "Packed size and weight for shipping.",
+      "anyOf": [
+        {
+          "required": [
+            "height"
+          ],
+          "properties": {
+            "height": true
+          }
+        },
+        {
+          "required": [
+            "width"
+          ],
+          "properties": {
+            "width": true
+          }
+        },
+        {
+          "required": [
+            "depth"
+          ],
+          "properties": {
+            "depth": true
+          }
+        },
+        {
+          "required": [
+            "weight"
+          ],
+          "properties": {
+            "weight": true
+          }
+        }
+      ]
+    },
+    "Weight": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "g",
+            "kg",
+            "oz",
+            "lb"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "A weight with its unit."
+    }
+  }
+}

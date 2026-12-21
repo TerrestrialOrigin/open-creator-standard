@@ -1,0 +1,44 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "transfer",
+  "id": "039f460f-61f2-4155-8ba2-ab55c785158b",
+  "createdAt": "2026-12-05T15:47:30-05:00",
+  "updatedAt": "2026-12-05T15:47:30-05:00",
+  "originRegistryId": "7aade05c-5e98-4689-a567-973c7ed791b9",
+  "visibility": "private",
+  "objectRef": {
+    "id": "3e078c65-b67a-464b-a263-48a0155f632b"
+  },
+  "transferType": "sale",
+  "status": "completed",
+  "date": "2026-12-05",
+  "price": {
+    "amount": "450.00",
+    "currency": "USD"
+  },
+  "priceIncludes": {
+    "shipping": false,
+    "tax": false
+  },
+  "channel": "square",
+  "listingRef": {
+    "id": "4ab85ada-167f-40d9-aaa8-63e77379c19e"
+  },
+  "fromParty": {
+    "name": "Jessamy Sloane",
+    "creatorRef": {
+      "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab"
+    }
+  },
+  "toParty": {
+    "name": "Rowan Achterberg"
+  },
+  "identifiers": [
+    {
+      "type": "other",
+      "label": "Square order number",
+      "value": "ORD-7F3K2Q9M"
+    }
+  ],
+  "privateNotes": "Sold at the Harbourside Winter Art Fair; buyer collected the painting at the booth."
+}

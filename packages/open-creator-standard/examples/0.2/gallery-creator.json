@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "creator",
+  "id": "17a4637d-eff9-4997-8961-e7fe66580768",
+  "createdAt": "2026-09-14T10:00:00Z",
+  "updatedAt": "2026-09-14T10:00:00Z",
+  "visibility": "public",
+  "name": "Larkspur Lane Gallery",
+  "kind": "organization",
+  "basedIn": "Riverside Arts District",
+  "biography": "A small gallery showing contemporary painting and ceramics by artists from the region.",
+  "websiteUrl": "https://larkspurlane.example"
+}

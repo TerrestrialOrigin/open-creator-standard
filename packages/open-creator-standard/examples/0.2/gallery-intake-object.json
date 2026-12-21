@@ -1,0 +1,78 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "physicalObject",
+  "id": "1ce1ad0d-e88f-4102-a6ff-35b30e131d1a",
+  "createdAt": "2026-11-15T13:24:00Z",
+  "updatedAt": "2026-11-15T13:31:00Z",
+  "visibility": "public",
+  "workRef": {
+    "id": "47063f3f-f2d1-4461-875a-aaad33ee8ba9"
+  },
+  "originality": "original",
+  "medium": "Acrylic on canvas",
+  "support": "Gallery-wrapped canvas",
+  "dimensions": {
+    "display": "12 × 16 in",
+    "sets": [
+      {
+        "extent": "overall",
+        "unit": "in",
+        "height": 12,
+        "width": 16,
+        "depth": 1.5
+      }
+    ]
+  },
+  "framing": {
+    "framed": false,
+    "description": "Unframed; painted edges, wired for hanging",
+    "readyToHang": true
+  },
+  "inscriptions": [
+    {
+      "type": "signature",
+      "position": "lower left",
+      "text": "T. Wrenfield"
+    },
+    {
+      "type": "label",
+      "position": "verso",
+      "description": "Artist's printed label with title and year."
+    }
+  ],
+  "condition": {
+    "grade": "veryGood",
+    "notes": "Small rub on the lower right edge, not visible when hung.",
+    "assessedOn": "2026-11-15",
+    "assessedBy": "Larkspur Lane Gallery intake desk"
+  },
+  "physicalState": "intact",
+  "location": {
+    "name": "Larkspur Lane Gallery",
+    "subLocation": "Back room, bin 3"
+  },
+  "identifiers": [
+    {
+      "type": "inventoryNumber",
+      "value": "LLG-INV-0117",
+      "assigner": {
+        "name": "Larkspur Lane Gallery",
+        "creatorRef": {
+          "id": "17a4637d-eff9-4997-8961-e7fe66580768"
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "id": "b8450eb3-c5bd-4795-86a9-602571acee1a",
+      "uri": "assets/LLG-INV-0117/front.jpg",
+      "role": "front",
+      "isPrimary": true,
+      "mediaType": "image/jpeg",
+      "sha256": "272569403eda84dc1b10528bd3adfe0b42f952c6a46dedd6a1ac4a0fb4e2b01a",
+      "altText": "Bare apple trees in rows under a low grey sky, painted in loose strokes of umber and grey.",
+      "visibility": "public"
+    }
+  ]
+}

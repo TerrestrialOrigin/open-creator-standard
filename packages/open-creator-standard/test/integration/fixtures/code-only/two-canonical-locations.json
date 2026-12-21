@@ -1,0 +1,23 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "registry",
+  "id": "7aade05c-5e98-4689-a567-973c7ed791b9",
+  "createdAt": "2026-10-02T14:05:00Z",
+  "updatedAt": "2026-10-02T14:05:00Z",
+  "visibility": "public",
+  "name": "Jessamy Sloane Catalogue",
+  "description": "The catalogue of finished paintings by Jessamy Sloane, kept by the artist.",
+  "ownerRef": {
+    "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab"
+  },
+  "locations": [
+    {
+      "url": "https://registry.jessamysloane.example",
+      "role": "canonical"
+    },
+    {
+      "url": "https://mirror.jessamysloane.example",
+      "role": "canonical"
+    }
+  ]
+}

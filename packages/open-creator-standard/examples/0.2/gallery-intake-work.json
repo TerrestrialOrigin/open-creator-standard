@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "creativeWork",
+  "id": "47063f3f-f2d1-4461-875a-aaad33ee8ba9",
+  "createdAt": "2026-11-15T13:20:00Z",
+  "updatedAt": "2026-11-15T13:20:00Z",
+  "visibility": "public",
+  "title": "Orchard in November",
+  "creators": [
+    {
+      "name": "Tomasz Wrenfield",
+      "creatorRef": {
+        "id": "cd3197a0-6544-41bf-8355-de46dd6065f8",
+        "registryId": "32312e7d-bc30-4063-b871-4e54aff1ce37",
+        "url": "https://tomaszwrenfield.example/registry/creators/wrenfield"
+      },
+      "role": "artist"
+    }
+  ],
+  "workType": "painting",
+  "creation": {
+    "date": "2025~",
+    "display": "c. 2025",
+    "status": "completed"
+  },
+  "subjects": [
+    "Landscape",
+    "Orchard"
+  ]
+}

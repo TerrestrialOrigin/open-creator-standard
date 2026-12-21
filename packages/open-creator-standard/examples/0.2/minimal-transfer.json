@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "transfer",
+  "id": "a89db0f3-34c7-4a40-b2c4-565cf677a3ca",
+  "createdAt": "2026-12-19T09:04:00Z",
+  "updatedAt": "2026-12-19T09:04:00Z",
+  "objectRef": {
+    "id": "6f251026-0c87-492f-82bc-89d193eb4b46"
+  },
+  "transferType": "gift",
+  "status": "pending"
+}

@@ -1,0 +1,41 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "listing",
+  "id": "4ab85ada-167f-40d9-aaa8-63e77379c19e",
+  "createdAt": "2026-11-20T08:15:00-05:00",
+  "updatedAt": "2026-11-20T08:15:00-05:00",
+  "originRegistryId": "7aade05c-5e98-4689-a567-973c7ed791b9",
+  "visibility": "public",
+  "objectRef": {
+    "id": "3e078c65-b67a-464b-a263-48a0155f632b"
+  },
+  "status": "available",
+  "seller": {},
+  "sellerRole": "creator",
+  "price": {
+    "amount": "450.00",
+    "currency": "USD"
+  },
+  "priceDisplay": "shown",
+  "priceIncludesTax": false,
+  "identifiers": [
+    {
+      "type": "sku",
+      "value": "JS00004275",
+      "assigner": {
+        "name": "Jessamy Sloane",
+        "creatorRef": {
+          "id": "e6eef367-11b1-4467-b7f8-b4c14f6cc4ab"
+        }
+      }
+    }
+  ],
+  "purchaseLinks": [
+    {
+      "platform": "Square Online",
+      "url": "https://jessamysloane.example/shop/low-tide-at-gannet-point",
+      "label": "Buy from the studio shop"
+    }
+  ],
+  "privateNotes": "Bring to the Harbourside Winter Art Fair, booth 12."
+}

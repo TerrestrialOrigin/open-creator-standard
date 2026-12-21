@@ -1,0 +1,11 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "listing",
+  "id": "a5ddba85-51a5-412c-8727-63840f0fdeb2",
+  "createdAt": "2026-12-19T09:03:00Z",
+  "updatedAt": "2026-12-19T09:03:00Z",
+  "objectRef": {
+    "id": "6f251026-0c87-492f-82bc-89d193eb4b46"
+  },
+  "status": "notForSale"
+}

@@ -1,0 +1,10 @@
+{
+  "specVersion": "0.2.0",
+  "recordType": "physicalObject",
+  "id": "6f251026-0c87-492f-82bc-89d193eb4b46",
+  "createdAt": "2026-12-19T09:02:00Z",
+  "updatedAt": "2026-12-19T09:02:00Z",
+  "workRef": {
+    "id": "218dbcfc-7a90-4469-998d-90a6176b2bc9"
+  }
+}
