@@ -7,8 +7,8 @@ in [SPEC.md](SPEC.md); this package is one implementation of it.
 - No framework, database or network dependency. Runs in Node 24+ and in browsers. (In browsers, the default id
   generator uses `crypto.randomUUID()`, which needs a secure context: an `https:` page or `localhost`.)
 - One runtime dependency: [Zod](https://zod.dev) (an internal detail — it never appears in the API).
-- Published on npm as a restricted package in the `@terrestrialorigin` scope, `UNLICENSED` until the license is
-  decided. Install it with `npm install @terrestrialorigin/open-creator-standard` (needs access to the scope).
+- Open source under the [MIT License](LICENSE). Install it with
+  `npm install @terrestrialorigin/open-creator-standard`.
 
 ## What is in the box
 

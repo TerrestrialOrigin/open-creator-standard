@@ -21,4 +21,5 @@ drift check, unit tests and integration tests. `AGENTS.md` lists the other scrip
 
 ## License
 
-Not licensed yet (`UNLICENSED`): all rights reserved until a license is chosen.
+[MIT](LICENSE). The specification, the schemas, the examples and the reference package are all covered by it, so
+anyone may implement the standard, in any language, and ship the package in their own software.

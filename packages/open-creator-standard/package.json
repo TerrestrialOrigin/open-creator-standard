@@ -1,9 +1,9 @@
 {
   "name": "@terrestrialorigin/open-creator-standard",
   "version": "0.2.0",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   },
   "description": "Open Creator Standard v0.2: record types, reference validator, public projection and JSON Schema for describing creative works",
   "type": "module",
