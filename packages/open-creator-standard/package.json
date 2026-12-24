@@ -2,6 +2,15 @@
   "name": "@terrestrialorigin/open-creator-standard",
   "version": "0.2.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TerrestrialOrigin/open-creator-standard.git",
+    "directory": "packages/open-creator-standard"
+  },
+  "homepage": "https://github.com/TerrestrialOrigin/open-creator-standard#readme",
+  "bugs": {
+    "url": "https://github.com/TerrestrialOrigin/open-creator-standard/issues"
+  },
   "publishConfig": {
     "access": "public"
   },
